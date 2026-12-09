@@ -18,7 +18,7 @@ failed=0
 while IFS= read -r file; do
   [ -f "$file" ] || continue
 
-  if git check-attr filter -- "$file" | grep -q 'filter: lfs$'; then
+  if [[ "$(git check-attr filter -- "$file")" == *'filter: lfs' ]]; then
     continue
   fi
 
