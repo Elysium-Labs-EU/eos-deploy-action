@@ -19,7 +19,7 @@ if gh release view "$VERSION" --repo "$REPOSITORY" >/dev/null 2>&1; then
   exit 1
 fi
 
-if [ "$IS_PRE" = true ] && gh release view "$BASE" --repo "$REPOSITORY" --json isPrerelease -q '.isPrerelease' 2>/dev/null | grep -qx false; then
+if [ "$IS_PRE" = true ] && [ "$(gh release view "$BASE" --repo "$REPOSITORY" --json isPrerelease -q '.isPrerelease' 2>/dev/null)" = false ]; then
   NEXT_PATCH="${BASE%.*}.$(( ${BASE##*.} + 1 ))"
   echo "::error::$BASE already shipped as a stable release. A pre-release of it ($VERSION) can never be selected as an update target. Cut the next pre-release against an unreleased version instead, e.g. $NEXT_PATCH-rc.1"
   exit 1
