@@ -16,9 +16,12 @@ setup: ## Install dev tools (shellcheck, lefthook) and git hooks
 		 command -v apt-get >/dev/null 2>&1 && sudo apt-get install -y shellcheck || \
 		 echo "  Install shellcheck manually: https://www.shellcheck.net/")
 	@echo "Installing lefthook..."
-	@command -v lefthook >/dev/null 2>&1 && echo "  lefthook already installed" || \
-		(command -v brew >/dev/null 2>&1 && brew install lefthook || \
-		 go install github.com/evilmartians/lefthook@latest)
+	@version=$$(sed -n 's/^min_version: //p' lefthook.yml); \
+		if [ "$$(lefthook version 2>/dev/null)" = "$$version" ]; then \
+			echo "  lefthook $$version already installed"; \
+		else \
+			go install "github.com/evilmartians/lefthook/v2@v$$version"; \
+		fi
 	@echo "Installing git hooks..."
 	lefthook install
 	@echo "Setup complete."
